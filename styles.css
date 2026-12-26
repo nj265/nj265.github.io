@@ -1,0 +1,197 @@
+@font-face {
+  font-family: "DM Mono";
+  src: url("assets/dm-mono.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --accent: #b32d20;
+  --display: Didot, "Bodoni 72", "Bodoni MT", "Times New Roman", serif;
+  --labels: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 1320px;
+  margin: auto;
+  padding: 3vw 5vw;
+  color: #262421;
+  background: white;
+  font: 14px/1.75 "DM Mono", monospace;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover, a[aria-current], .profile-links { color: var(--accent); }
+
+nav, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6vw;
+  font: 13px var(--labels);
+  letter-spacing: .035em;
+}
+
+.name {
+  margin-right: auto;
+  color: var(--accent);
+  font: italic clamp(24px, 2.3vw, 31px) var(--display);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+footer { padding: 40px 0; font-size: 12px; }
+
+/* Portrait and constellation */
+.sky {
+  position: relative;
+  max-width: 960px;
+  height: clamp(340px, 49vh, 550px);
+  margin: 4vh auto 0;
+  text-align: center;
+}
+
+.sky > *, .sky svg, .sky span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+#portrait {
+  left: 50%;
+  top: 51%;
+  width: min(44%, 46vh);
+  height: auto;
+  pointer-events: none;
+}
+
+.sky a {
+  width: clamp(76px, 9vw, 108px);
+  aspect-ratio: 1;
+  z-index: 1;
+}
+
+.sky a::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url("assets/projects.png") var(--icon) / 300% 300% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  scale: .48;
+}
+
+.sky span {
+  left: 50%;
+  top: 97%;
+  transform: translateX(-50%);
+  font: 12px var(--labels);
+  letter-spacing: .035em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+svg { fill: none; stroke: #ce3929; stroke-width: 2.3; }
+
+.sky svg {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) scale(var(--scale, 1));
+  width: 53%;
+  overflow: visible;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.speck { pointer-events: none; aspect-ratio: 1; }
+.speck svg { width: 100%; opacity: .82; }
+
+.sky a:is(:hover, :focus-visible, .near) svg { opacity: 0; --scale: .3; }
+.sky a:is(:hover, :focus-visible, .near)::before,
+.sky a:is(:hover, :focus-visible, .near) span { opacity: 1; scale: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky svg { transition: transform .18s ease-out, opacity .25s; }
+  .sky a::before, .sky span { transition: opacity .25s, scale .3s; }
+  .sky a:is(:hover, :focus-visible)::before { animation: float 1.4s infinite ease-in-out; }
+
+  @keyframes float {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: translateY(-9px) rotate(7deg) scale(1.09); }
+  }
+}
+
+/* Biography and news */
+.bio { margin: 24px 0 30px; }
+.bio p { margin: 0 0 .8em; }
+p a, .entry a, .profile-links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: .6px;
+  text-underline-offset: 4px;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+h2 {
+  margin: 18px 0 10px;
+  font: italic 21px var(--display);
+  color: var(--accent);
+  letter-spacing: -.025em;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  align-items: baseline;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+time {
+  font: 11px var(--labels);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .05em;
+  color: var(--accent);
+}
+
+/* Keep Works centered independently of the navigation and footer. */
+#works { min-height: 70vh; }
+#works h1 {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: inherit;
+  white-space: nowrap;
+}
+
+@media (min-width: 800px) {
+  .bio, .news { width: min(50%, 570px); margin-left: auto; }
+}
+
+@media (hover: none) {
+  .sky span { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  body { padding: 22px 5vw; font-size: 13px; }
+  .name { font-size: 23px; }
+  .sky { height: 360px; }
+  #portrait { width: 54%; }
+  .sky a { width: 62px; }
+  .sky span { width: 88px; font-size: 10px; line-height: 1.4; white-space: normal; opacity: 1; }
+  .profile-links { gap: 6px 12px; font-size: 12px; }
+  .entry { grid-template-columns: 1fr; gap: 3px; margin: 13px 0; font-size: 12px; }
+  footer { font-size: 11px; letter-spacing: 0; }
+}
