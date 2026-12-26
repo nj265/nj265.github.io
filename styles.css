@@ -52,7 +52,7 @@ footer { padding: 40px 0; font-size: 12px; }
   text-align: center;
 }
 
-.sky > *, .sky svg, .sky span {
+.sky > *, .sky svg {
   position: absolute;
   transform: translate(-50%, -50%);
 }
@@ -71,32 +71,12 @@ footer { padding: 40px 0; font-size: 12px; }
   z-index: 1;
 }
 
-.sky a::before {
-  content: "";
-  display: block;
-  height: 100%;
-  background: url("assets/projects.png") var(--icon) / 300% 300% no-repeat;
-  mix-blend-mode: multiply;
-  opacity: 0;
-  scale: .48;
-}
-
-.sky span {
-  left: 50%;
-  top: 97%;
-  transform: translateX(-50%);
-  font: 12px var(--labels);
-  letter-spacing: .035em;
-  white-space: nowrap;
-  opacity: 0;
-}
-
 svg { fill: none; stroke: #ce3929; stroke-width: 2.3; }
 
 .sky svg {
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) scale(var(--scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
   width: 53%;
   overflow: visible;
   stroke-linejoin: round;
@@ -107,19 +87,8 @@ svg { fill: none; stroke: #ce3929; stroke-width: 2.3; }
 .speck { pointer-events: none; aspect-ratio: 1; }
 .speck svg { width: 100%; opacity: .82; }
 
-.sky a:is(:hover, :focus-visible, .near) svg { opacity: 0; --scale: .3; }
-.sky a:is(:hover, :focus-visible, .near)::before,
-.sky a:is(:hover, :focus-visible, .near) span { opacity: 1; scale: 1; }
-
 @media (prefers-reduced-motion: no-preference) {
-  .sky svg { transition: transform .18s ease-out, opacity .25s; }
-  .sky a::before, .sky span { transition: opacity .25s, scale .3s; }
-  .sky a:is(:hover, :focus-visible)::before { animation: float 1.4s infinite ease-in-out; }
-
-  @keyframes float {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: translateY(-9px) rotate(7deg) scale(1.09); }
-  }
+  .sky svg { transition: transform .18s ease-out; }
 }
 
 /* Biography and news */
@@ -180,17 +149,12 @@ time {
   .bio, .news { width: min(50%, 570px); margin-left: auto; }
 }
 
-@media (hover: none) {
-  .sky span { opacity: 1; }
-}
-
 @media (max-width: 700px) {
   body { padding: 22px 5vw; font-size: 13px; }
   .name { font-size: 23px; }
   .sky { height: 360px; }
   #portrait { width: 54%; }
   .sky a { width: 62px; }
-  .sky span { width: 88px; font-size: 10px; line-height: 1.4; white-space: normal; opacity: 1; }
   .profile-links { gap: 6px 12px; font-size: 12px; }
   .entry { grid-template-columns: 1fr; gap: 3px; margin: 13px 0; font-size: 12px; }
   footer { font-size: 11px; letter-spacing: 0; }

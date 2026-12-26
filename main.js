@@ -43,19 +43,19 @@ function setupStars() {
   }
 
   const stars = Array.from(sky.querySelectorAll("a, .speck"), (item, index) => {
-    const isProject = item.matches("a");
-    const path = paths[(index + (isProject ? 0 : 1)) % paths.length];
+    const isLink = item.matches("a");
+    const path = paths[(index + (isLink ? 0 : 1)) % paths.length];
     item.insertAdjacentHTML("afterbegin", `
       <svg aria-hidden="true" viewBox="0 0 50 50">
         <path d="${path}"/>
         <path d="${path}" transform="rotate(4 25 25) translate(1 -0.6)" stroke-width=".9"/>
       </svg>`);
-    return { item, isProject, angle: 0 };
+    return { item, angle: 0 };
   });
 
   let frame;
   function track(event) {
-    if (about.hidden || event.pointerType === "touch") return;
+    if (reducedMotion.matches || about.hidden || event.pointerType === "touch") return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const bounds = stars.map(star => star.item.getBoundingClientRect());
@@ -63,11 +63,6 @@ function setupStars() {
         const box = bounds[index];
         const dx = event.clientX - box.left - box.width / 2;
         const dy = event.clientY - box.top - box.height / 2;
-        if (star.isProject) {
-          star.item.classList.toggle("near", Math.hypot(dx, dy) < box.width * .88);
-        }
-        if (reducedMotion.matches) return;
-
         // Take the shortest turn across the -180 / 180 degree boundary.
         const delta = Math.atan2(dy, dx) * 180 / Math.PI - star.angle;
         star.angle += delta - 360 * Math.round(delta / 360);
@@ -76,14 +71,7 @@ function setupStars() {
     });
   }
 
-  function reset() {
-    cancelAnimationFrame(frame);
-    stars.forEach(star => star.item.classList.remove("near"));
-  }
-
   window.addEventListener("pointermove", track);
-  window.addEventListener("hashchange", reset);
-  document.documentElement.addEventListener("pointerleave", reset);
 }
 
 function setupPortrait(image) {
