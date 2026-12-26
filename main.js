@@ -20,6 +20,26 @@ function showPage() {
   window.scrollTo(0, 0);
 }
 
+function setupNews() {
+  // Show the latest entries; the arrow reveals the rest.
+  const older = Array.from(document.querySelectorAll(".news .entry")).slice(5);
+  const more = document.querySelector(".more");
+  if (!more || !older.length) return;
+
+  function toggle(expanded) {
+    for (const entry of older) entry.hidden = !expanded;
+    more.setAttribute("aria-expanded", expanded);
+    more.setAttribute("aria-label", expanded ? "Show fewer news" : "Show older news");
+  }
+
+  more.addEventListener("click", () => {
+    toggle(more.getAttribute("aria-expanded") !== "true");
+    more.scrollIntoView({ block: "nearest" });
+  });
+  toggle(false);
+  more.hidden = false;
+}
+
 function setupStars() {
   const sky = document.querySelector(".sky");
   const paths = [
@@ -181,6 +201,7 @@ function setupEyes(canvas, ctx) {
 
 showPage();
 window.addEventListener("hashchange", showPage);
+setupNews();
 setupStars();
 
 const portrait = document.querySelector("#portrait");
