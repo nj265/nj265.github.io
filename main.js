@@ -21,23 +21,19 @@ function showPage() {
 }
 
 function setupNews() {
-  // Show the latest entries; the arrow reveals the rest.
   const older = Array.from(document.querySelectorAll(".news .entry")).slice(5);
-  const more = document.querySelector(".more");
-  if (!more || !older.length) return;
+  if (!older.length) return;
 
-  function toggle(expanded) {
-    for (const entry of older) entry.hidden = !expanded;
-    more.setAttribute("aria-expanded", expanded);
-    more.setAttribute("aria-label", expanded ? "Show fewer news" : "Show older news");
+  const toggle = document.querySelector(".news-toggle");
+  function expand(open) {
+    older.forEach(entry => { entry.hidden = !open; });
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Show less news" : "Show all news");
   }
 
-  more.addEventListener("click", () => {
-    toggle(more.getAttribute("aria-expanded") !== "true");
-    more.scrollIntoView({ block: "nearest" });
-  });
-  toggle(false);
-  more.hidden = false;
+  expand(false);
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => expand(toggle.getAttribute("aria-expanded") !== "true"));
 }
 
 function setupStars() {
@@ -103,41 +99,21 @@ function setupPortrait(image) {
   if (!ctx) return;
   ctx.drawImage(image, 0, 0);
 
-  let pixels;
   try {
-    pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    setupEyes(canvas, ctx);
   } catch (error) {
     if (error.name === "SecurityError") return;
     throw error;
   }
 
-  // Turn the paper transparent while retaining soft graphite edges.
-  const rgba = pixels.data;
-  for (let i = 0; i < rgba.length; i += 4) {
-    const shade = Math.min(rgba[i], rgba[i + 1], rgba[i + 2]);
-    rgba[i] = rgba[i + 1] = rgba[i + 2] = 0;
-    rgba[i + 3] *= (1 - shade / 255) * Math.max(0, Math.min(1, (238 - shade) / 22));
-  }
-  ctx.putImageData(pixels, 0, 0);
-
-  const ink = document.createElement("canvas");
-  ink.width = canvas.width;
-  ink.height = canvas.height;
-  ink.getContext("2d").drawImage(canvas, 0, 0);
-  ctx.globalAlpha = .4;
-  for (const [x, y] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
-    ctx.drawImage(ink, x, y);
-  }
-  ctx.globalAlpha = 1;
   canvas.id = image.id;
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", image.alt);
   image.replaceWith(canvas);
-  setupEyes(canvas, ctx);
 }
 
 function setupEyes(canvas, ctx) {
-  // Coordinates are native pixels in portrait.png. Only repaint the eye region.
+  // Coordinates are native pixels in portrait-fast.png. Only repaint the eye region.
   const region = [555, 126, 186, 112];
   const original = ctx.getImageData(...region);
   const eyes = [[624, 187], [692, 157]].map(([x, y]) => {
