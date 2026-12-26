@@ -15,7 +15,7 @@
 - index.html 包含导航、简介、链接、News 和 Works。更新 News 时复制现有新闻条目，修改日期、文字和链接。
 - styles.css 控制字体、布局、星星位置和移动端样式。
 - main.js 处理页面切换、星星互动和眼睛跟随。眼睛定位依赖原图尺寸，更换人物时需调整坐标。
-- assets/portrait.png 是人物原图。assets/projects.png 是项目图标合集。
+- assets/portrait.png 是人物原图。
 - assets/dm-mono.ttf 是本地字体，请一并保留字体许可证 assets/OFL.txt。
 
 ## 本地检查
