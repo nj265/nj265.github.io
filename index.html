@@ -743,6 +743,12 @@ for(const tile of el('list').querySelectorAll('.gestural')){
 }
 
 
+// Shown in the line under each project title.
+const collaborators={
+ perch:'With Cindy Hsin-Liu Kao and Malte F. Jung',
+ cart:'With Borui Wang and Xiaozhen Liu',
+ fungi:'Thesis advisor: Elise Co'
+}
 const original={
  "birth-i": [
   "Course project with Tao Liu",
@@ -809,7 +815,7 @@ function route(){
  el('study').replaceChildren()
  if(project){
  const [key,name,n,,,desc,label,url,year,tags,image,video]=project
- const [credit,...paras]=original[key]||['',desc]
+ const [credit,...paras]=original[key]||[collaborators[key]||'',desc]
  const film=projectVideo(key,name,video)
  el('list').querySelectorAll('.gesture').forEach(layer=>layer.remove())
  const hero=key==='birth-i'?film:key==='dyson'?'<div style="width:100%;display:grid;place-items:center"><img style="max-height:340px;object-fit:contain" src="assets/dyson-48.15.jpg" loading="lazy" decoding="async" alt="Dyson robot with an inverted ink bottle and brush"></div>':heads[key]
@@ -880,7 +886,7 @@ setupStars();
           </div>
           <div class="entry">
             <time datetime="2026-06">2026. 06</time>
-            <span>NomadicPerch was demoed in ACM DIS 2026 in Singapore. 🕊️ <a href="https://dl.acm.org/doi/full/10.1145/3802974.3808031">DOI</a> and <a href="https://news.cornell.edu/stories/2026/07/birds-parakeet-co-designs-its-own-perch">Cornell Chronicle</a>.</span>
+            <span>NomadicPerch, with Cindy Hsin-Liu Kao and Malte F. Jung, was demoed in ACM DIS 2026 in Singapore. 🕊️ <a href="https://dl.acm.org/doi/full/10.1145/3802974.3808031">DOI</a> and <a href="https://news.cornell.edu/stories/2026/07/birds-parakeet-co-designs-its-own-perch">Cornell Chronicle</a>.</span>
           </div>
           <div class="entry">
             <time datetime="2026-05">2026. 05</time>
@@ -888,7 +894,7 @@ setupStars();
           </div>
           <div class="entry">
             <time datetime="2026-03">2026. 03</time>
-            <span>Hotel Housekeeping cart was demoed in ACM HRI 2026 in Edinburgh. <a href="https://dl.acm.org/doi/10.1145/3776734.3794607">DOI</a></span>
+            <span>Hotel Housekeeping cart, with Borui Wang and Xiaozhen Liu, was demoed in ACM HRI 2026 in Edinburgh. <a href="https://dl.acm.org/doi/10.1145/3776734.3794607">DOI</a></span>
           </div>
           <div class="entry">
             <time datetime="2025-12">2025. 12</time>
